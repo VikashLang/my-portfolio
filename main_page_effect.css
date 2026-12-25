@@ -1,0 +1,32 @@
+.word{
+    position:relative;
+    display:inline-block;
+    isolation:isolate;
+    transition:margin 0.3s ease;
+    cursor:pointer;
+}
+.word::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    transform:scaleX(0);
+    background:orangered;
+    transition:transform 0.3s ease;
+    z-index:-1;
+
+}
+.word:hover{
+    margin-inline:0.4em;
+    color:white;
+}
+.word:hover::before{
+    transform:scaleX(1);
+}
+.project-details h1 a,.date p,.project_description p{
+    display:block;
+}
+.project-details h1 a .word,
+.date p .word,
+.project_description p .word{
+    display:inline-block;
+}

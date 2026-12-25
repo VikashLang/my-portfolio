@@ -1,0 +1,55 @@
+.pixel-container{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    pointer-events: none;
+    display:grid;
+    background:transparent;
+    grid-template-columns:repeat(5,1fr);
+    grid-template-rows:repeat(5,1fr);
+    /* border:black; */
+    pointer-events:none;
+
+}
+.pixel{
+    background:orangered;
+    opacity:0;
+}
+
+.pixel-container.cover .pixel{
+    animation:cover 0.4s ease forwards;
+    animation-delay:var(--delay);
+}
+
+.pixel-container.reveal .pixel {
+    opacity:1;  
+    animation: reveal 0.8s ease forwards;
+    animation-delay: var(--delay);
+
+}
+
+@keyframes cover{
+    from{
+        opacity:0;
+    }
+    to {
+        opacity:1;
+    }
+}
+@keyframes reveal{
+    from{
+        opacity:1;
+
+    }
+    to{
+        opacity:0;
+    }
+}
+/* Hide the page while the incoming transition is being prepared */
+html.transition-pending body {
+    visibility: hidden;
+}
+
+html.transition-pending .pixel-container {
+    visibility: visible;
+}

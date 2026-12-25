@@ -1,0 +1,148 @@
+*{
+    padding:0;
+    margin:0;
+    box-sizing:border-box;
+}
+.skill-class{
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight:500;
+    overflow:visible; 
+    position:relative;
+    margin:0;
+    text-transform: uppercase;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:flex-start;
+    padding:2.3rem;
+    gap:1rem;
+}
+header{
+    font-size:clamp(1.5rem,5vw,4.5rem);  
+    /* overflow:hidden; */
+    
+
+
+}
+header a{
+    text-decoration:none;
+    color:black;
+    z-index:1;
+    /* overflow:hidden; */
+    display:inline-flex;
+    align-items:center;
+    gap:0.2em;
+}
+.title-text{
+    position:relative;
+    isolation:isolate;
+    display:inline-block;
+}
+
+.split-child{
+    display:inline-block;
+}
+ul{
+    font-size:clamp(0.5rem,5vw,1.11rem); 
+    padding:0;
+    list-style:none;
+  
+}
+ul li{
+    text-decoration:none;
+}
+
+.title-text::before
+{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:orangered;
+    transform:scaleX(0);
+    /* transform-origin:center; */
+    transition: transform 0.1s ease;
+    z-index:-1;
+}
+.title-text:hover{
+    margin-inline:0.4rem;
+    color:white;
+}
+.title-text:hover::before
+ {
+    transform:scaleX(1);
+}
+header,ul{
+    position:relative;
+    z-index:1;
+}
+
+.section{
+    pointer-events:none;
+}
+
+/* .about-content p,ul li{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.2em 0.4em; 
+    
+} */
+
+.word{
+    position: relative;
+    display:inline-block;
+    isolation:isolate;
+    transition:margin 0.3s ease;
+    /* color 0.3s ease; */
+    cursor:pointer;
+}
+.word::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: orangered;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+.word:hover{
+    margin-inline:0.4em;
+    color:white
+}
+
+.word:hover::before{
+    transform:scaleX(1);
+}
+.skill-content li{
+    display:block;
+}
+.skill-content li .word{
+    display:inline-block;
+}
+
+.box-icon{
+    padding:5px;
+    margin-left:5px;
+    display:inline-block;
+    transform-origin:center center;
+    overflow:visible;
+    /* transition: transform 1s cubic-bezier (0.45,0,0.55,1); */
+}
+.box-icon:hover{
+    /* transform:rotate(360deg); */
+    animation:spin 0.2s linear infinite;
+}
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.back-button{
+    display:block;
+   
+}
+.back-button .word{
+    display:inline-block;
+    text-decoration:none;
+    color:black;
+}
